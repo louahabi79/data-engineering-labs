@@ -19,15 +19,33 @@ calculates total sales revenue and generates a consolidated report.
 
 ```mermaid
 flowchart TD
-    A[Incoming Files] --> B[File Ingestion]
-    B --> C{File Type}
-    C -->|Temporary| D[Trash]
-    C -->|CSV| E{Header Validation}
-    E -->|Invalid| F[Errors]
-    E -->|Valid| G[Sales Aggregation]
-    G --> H[CSV Report]
-    G --> I[Archive]
-    H --> J[Web Viewer]
+    A["Incoming CSV files"] --> B
+
+    subgraph Docker Compose
+        subgraph Processor Container
+            B["Bash script"]
+            C["Header validation"]
+            D["AWK aggregation"]
+            E["Sleep 10 seconds"]
+            B --> C
+            C -->|Valid| D
+            D --> E
+            E --> B
+        end
+
+        subgraph Viewer Container
+            F["Nginx Alpine"]
+            G["HTML Dashboard"]
+            F --> G
+        end
+    end
+
+    C -->|Invalid| H["errors/"]
+    D --> I["result/report.csv"]
+    D --> J["archive/"]
+    B --> K["logs/"]
+    I -->|Read-only mount| F
+    G --> L["localhost:8080"]
 ```
 
 ## Features
