@@ -65,13 +65,6 @@ flowchart TD
 - Docker
 - Docker Compose
 
-### Prepare sample data
-
-```bash
-mkdir -p incoming
-cp sample-data/*.csv incoming/
-```
-
 ### Start the pipeline
 
 ```bash
