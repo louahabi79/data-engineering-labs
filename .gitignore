@@ -1,0 +1,15 @@
+# Runtime directories
+**/input/
+**/archive/
+**/errors/
+**/trash/
+**/logs/
+**/result/
+
+# Environment
+.env
+.env.*
+
+# IDE
+.vscode/
+.idea/
